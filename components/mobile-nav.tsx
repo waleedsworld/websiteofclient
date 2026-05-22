@@ -22,8 +22,9 @@ export function MobileNav() {
           <span className="sr-only">Toggle menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent 
-        side="right" 
+      <SheetContent
+        aria-label="Site navigation menu"
+        side="right"
         className="w-[320px] sm:w-[380px] bg-gradient-to-b from-black/98 to-black/95 backdrop-blur-xl border-l border-[#00A63E]/20 p-0 overflow-hidden"
       >
         <div className="flex flex-col h-full">
@@ -78,6 +79,14 @@ export function MobileNav() {
               >
                 <span className="w-2 h-2 bg-[#00A63E] rounded-full mr-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
                 Menu
+              </Link>
+              <Link
+                href="/order"
+                className="flex items-center px-4 py-3 text-white hover:text-[#00A63E] hover:bg-[#00A63E]/10 rounded-lg transition-all duration-200 text-lg font-medium group"
+                onClick={() => setIsOpen(false)}
+              >
+                <span className="w-2 h-2 bg-[#00A63E] rounded-full mr-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
+                Order Online
               </Link>
               <Link
                 href="/contact"
