@@ -7,8 +7,15 @@ import { RESTAURANT } from "@/lib/restaurant"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: 'Contact Us - Shahi Dera Restaurant',
+  title: 'Contact Us',
   description: 'Contact Shahi Dera Restaurant in Lakemba, Sydney. Book a table, order online, or get directions to our authentic Pakistani restaurant.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact Us | Shahi Dera Restaurant',
+    description: 'Book a table, order online, or get directions to our Lakemba restaurant.',
+    url: '/contact',
+    type: 'website',
+  },
 }
 
 export default function ContactPage() {
@@ -28,12 +35,12 @@ export default function ContactPage() {
           <Link href="/" className="flex items-center space-x-3">
             <Image src="/logo.png" alt="Shahi Dera Restaurant" width={60} height={60} />
             <div>
-              <h1 className="text-xl font-bold text-white">Shahi Dera</h1>
+              <p className="text-xl font-bold text-white">Shahi Dera</p>
               <p className="text-sm text-[#00A63E]">Authentic Pakistani Cuisine</p>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center space-x-8">
             <Link href="/" className="text-white hover:text-[#00A63E] transition-colors">
               Home
             </Link>
@@ -42,6 +49,9 @@ export default function ContactPage() {
             </Link>
             <Link href="/menu" className="text-white hover:text-[#00A63E] transition-colors">
               Menu
+            </Link>
+            <Link href="/order" className="text-white hover:text-[#00A63E] transition-colors">
+              Order Online
             </Link>
             <Link href="/contact" className="text-[#00A63E] font-semibold">
               Contact
@@ -60,7 +70,7 @@ export default function ContactPage() {
         </div>
       </header>
 
-      <main className="pt-32 pb-16">
+      <main id="main-content" tabIndex={-1} className="pt-32 pb-16">
         <div className="container mx-auto px-4">
           {/* Page Header */}
           <div className="text-center mb-16">
@@ -75,7 +85,7 @@ export default function ContactPage() {
           {/* Contact Info Cards */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             {/* Phone */}
-            <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
+            <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
               <div className="w-16 h-16 bg-[#00A63E] rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -98,7 +108,7 @@ export default function ContactPage() {
             </div>
 
             {/* Location */}
-            <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
+            <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
               <div className="w-16 h-16 bg-[#00A63E] rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -130,7 +140,7 @@ export default function ContactPage() {
             </div>
 
             {/* Hours */}
-            <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
+            <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
               <div className="w-16 h-16 bg-[#00A63E] rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -237,7 +247,7 @@ export default function ContactPage() {
           </div>
 
           {/* Find Us Here */}
-          <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
+          <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
             <div className="w-16 h-16 bg-[#00A63E] rounded-full flex items-center justify-center mx-auto mb-4">
               <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -326,7 +336,7 @@ export default function ContactPage() {
             {/* Bottom Navigation */}
             <div className="border-t border-gray-800 mt-8 pt-8">
               <div className="flex flex-col md:flex-row justify-between items-center">
-                <div className="flex space-x-6 mb-4 md:mb-0">
+                <div className="flex flex-wrap justify-center md:justify-start items-center gap-x-6 gap-y-3 mb-4 md:mb-0">
                   <Link href="/" className="text-gray-300 hover:text-[#00A63E] transition-colors">
                     Home
                   </Link>

@@ -7,8 +7,15 @@ import { RESTAURANT } from "@/lib/restaurant"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: 'About Us - Shahi Dera Restaurant',
+  title: 'About Us',
   description: 'Learn about Shahi Dera Restaurant, our story, mission, and commitment to authentic Pakistani cuisine in Lakemba, Sydney.',
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About Us | Shahi Dera Restaurant',
+    description: 'Our story, mission, and commitment to authentic Pakistani cuisine in Lakemba, Sydney.',
+    url: '/about',
+    type: 'website',
+  },
 }
 
 export default function AboutPage() {
@@ -34,12 +41,12 @@ export default function AboutPage() {
               <Link href="/" className="flex items-center gap-3">
                 <Image src="/logo.png" alt="Shahi Dera Restaurant" width={50} height={50} className="object-contain" />
                 <div>
-                  <h1 className="text-xl font-bold text-white">Shahi Dera</h1>
+                  <p className="text-xl font-bold text-white">Shahi Dera</p>
                   <p className="text-sm text-[#00A63E]">Authentic Pakistani Cuisine</p>
                 </div>
               </Link>
 
-              <nav className="hidden md:flex items-center gap-8">
+              <nav aria-label="Main navigation" className="hidden md:flex items-center gap-8">
                 <Link href="/" className="text-white hover:text-[#00A63E] transition-colors">
                   Home
                 </Link>
@@ -48,6 +55,9 @@ export default function AboutPage() {
                 </Link>
                 <Link href="/menu" className="text-white hover:text-[#00A63E] transition-colors">
                   Menu
+                </Link>
+                <Link href="/order" className="text-white hover:text-[#00A63E] transition-colors">
+                  Order Online
                 </Link>
                 <Link href="/contact" className="text-white hover:text-[#00A63E] transition-colors">
                   Contact
@@ -65,7 +75,7 @@ export default function AboutPage() {
         </header>
 
         {/* Main Content */}
-        <main className="pt-32 pb-16">
+        <main id="main-content" tabIndex={-1} className="pt-32 pb-16">
           <div className="container mx-auto px-4">
             {/* Page Header */}
             <div className="text-center mb-16">
@@ -83,8 +93,8 @@ export default function AboutPage() {
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div className="relative">
                   <Image
-                    src="/pakistani-restaurant-interior.png"
-                    alt="Restaurant Interior"
+                    src="/pakistani-restaurant-interior.jpg"
+                    alt="Dining area inside Shahi Dera Restaurant"
                     width={600}
                     height={400}
                     className="rounded-lg object-cover"
@@ -108,7 +118,7 @@ export default function AboutPage() {
 
             {/* Features Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
-              <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
+              <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
                 <div className="w-16 h-16 bg-[#00A63E]/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-[#00A63E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -123,7 +133,7 @@ export default function AboutPage() {
                 <p className="text-gray-400 text-sm">Traditional recipes passed down for generations</p>
               </div>
 
-              <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
+              <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
                 <div className="w-16 h-16 bg-[#00A63E]/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-[#00A63E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -138,7 +148,7 @@ export default function AboutPage() {
                 <p className="text-gray-400 text-sm">Fresh ingredients and premium spices</p>
               </div>
 
-              <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
+              <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
                 <div className="w-16 h-16 bg-[#00A63E]/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-[#00A63E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -153,7 +163,7 @@ export default function AboutPage() {
                 <p className="text-gray-400 text-sm">Warm, welcoming environment for all</p>
               </div>
 
-              <div className="bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
+              <div className="dish-card bg-black/80 backdrop-blur-sm border border-[#00A63E]/30 rounded-lg p-6 text-center">
                 <div className="w-16 h-16 bg-[#00A63E]/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-[#00A63E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -264,7 +274,7 @@ export default function AboutPage() {
               {/* Bottom Navigation */}
               <div className="border-t border-gray-800 mt-8 pt-8">
                 <div className="flex flex-col md:flex-row justify-between items-center">
-                  <div className="flex space-x-6 mb-4 md:mb-0">
+                  <div className="flex flex-wrap justify-center md:justify-start items-center gap-x-6 gap-y-3 mb-4 md:mb-0">
                     <Link href="/" className="text-gray-300 hover:text-[#00A63E] transition-colors">
                       Home
                     </Link>

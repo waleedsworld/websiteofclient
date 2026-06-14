@@ -124,5 +124,323 @@
   }
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  UI polish layer — premium micro-interactions & motion             */
+/*  (additive; brand green = #00A63E)                                 */
+/* ------------------------------------------------------------------ */
+
+/* Branded text selection */
+::selection {
+  background: rgba(0, 166, 62, 0.32);
+  color: #fff;
+}
+
+/* Slim, on-brand scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #00a63e rgba(0, 0, 0, 0.35);
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.35);
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00c74b, #007c30);
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00e055, #00a63e);
+}
+
+/* Keyboard focus ring in brand green (does not fire on mouse click) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #00a63e;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* --- Keyframes --- */
+@keyframes ui-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ui-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes ui-glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 166, 62, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(0, 166, 62, 0);
+  }
+}
+@keyframes ui-shine {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+/* --- Scroll reveal (paired with IntersectionObserver client component) --- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrance animation for above-the-fold hero content */
+.animate-fade-up {
+  animation: ui-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Dish / info card lift + green glow on hover --- */
+.dish-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+.dish-card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 22px 48px -18px rgba(0, 166, 62, 0.55),
+    0 0 0 1px rgba(0, 166, 62, 0.35);
+}
+
+/* --- Image zoom inside a fixed frame --- */
+.img-frame {
+  overflow: hidden;
+}
+.img-zoom {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.dish-card:hover .img-zoom,
+.img-frame:hover .img-zoom {
+  transform: scale(1.08);
+}
+
+/* --- Price badge subtle attention pulse --- */
+.price-badge {
+  animation: ui-glow-pulse 2.8s ease-in-out infinite;
+}
+
+/* --- Animated underline for nav links --- */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: #00a63e;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* --- Button sheen sweep on hover --- */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shine:hover::before {
+  animation: ui-shine 0.85s ease;
+}
+
+/* --- Menu row hover accent (menu list items) --- */
+.menu-row {
+  border-radius: 10px;
+  padding-left: 12px;
+  margin-left: -12px;
+  padding-right: 12px;
+  margin-right: -12px;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+.menu-row:hover {
+  background: rgba(0, 166, 62, 0.08);
+  transform: translateX(4px);
+}
+
+/* --- Floating action buttons (call / back-to-top) --- */
+.fab {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    opacity 0.3s ease,
+    background 0.25s ease;
+}
+.fab:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Robustness: never let a stray element force horizontal scroll on any
+     viewport (a common cause of "the page wiggles sideways" on phones). */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Media must never overflow its container on small screens. */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* `background-attachment: fixed` is broken/janky on iOS Safari and most
+     touch browsers (blank or juddering hero backgrounds). Fall back to a
+     normal scrolling background on small/touch devices. */
+  @media (max-width: 1024px), (pointer: coarse) {
+    [style*="background-attachment: fixed"],
+    [style*="background-attachment:fixed"] {
+      background-attachment: scroll !important;
+    }
+  }
+
+  /*
+   * Accessibility: a clearly visible focus ring for keyboard users on every
+   * interactive element. Uses :focus-visible so it never shows on mouse click,
+   * only on keyboard navigation. The brand green is used so it reads on the
+   * site's dark, photographic backgrounds.
+   */
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #00a63e;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* The <main> landmark is programmatically focusable via the skip link but
+     should never draw its own outline when focused that way. */
+  main:focus,
+  main:focus-visible {
+    outline: none;
+  }
+}
+
+/*
+ * "Skip to main content" link. Off-screen until it receives keyboard focus,
+ * at which point it slides into the top-left corner as the first tab stop.
+ */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #00a63e;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+  transform: translateY(-120%);
+  transition: transform 0.15s ease-in-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/*
+ * Respect the user's "reduce motion" OS setting: neutralise animations,
+ * transitions and smooth scrolling so vestibular-sensitive visitors are not
+ * subjected to movement they did not ask for.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

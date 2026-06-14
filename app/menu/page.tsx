@@ -7,8 +7,15 @@ import { RESTAURANT } from "@/lib/restaurant"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: 'Menu - Shahi Dera Restaurant',
+  title: 'Menu',
   description: 'Explore our authentic Pakistani menu featuring traditional dishes like Chicken Biryani, Lamb Karahi, and Beef Nihari at Shahi Dera Restaurant.',
+  alternates: { canonical: '/menu' },
+  openGraph: {
+    title: 'Menu | Shahi Dera Restaurant',
+    description: 'Traditional Pakistani dishes — Chicken Biryani, Lamb Karahi, Beef Nihari and more.',
+    url: '/menu',
+    type: 'website',
+  },
 }
 
 export default function MenuPage() {
@@ -29,12 +36,12 @@ export default function MenuPage() {
             <Link href="/" className="flex items-center space-x-3">
               <Image src="/logo.png" alt="Shahi Dera Restaurant" width={40} height={40} className="w-10 h-10" />
               <div>
-                <h1 className="text-white font-bold text-lg">Shahi Dera</h1>
+                <p className="text-white font-bold text-lg">Shahi Dera</p>
                 <p className="text-[#00A63E] text-xs">Authentic Pakistani Cuisine</p>
               </div>
             </Link>
 
-            <nav className="hidden md:flex space-x-8">
+            <nav aria-label="Main navigation" className="hidden md:flex space-x-8">
               <Link href="/" className="text-white hover:text-[#00A63E] transition-colors">
                 Home
               </Link>
@@ -43,6 +50,9 @@ export default function MenuPage() {
               </Link>
               <Link href="/menu" className="text-[#00A63E] font-semibold">
                 Menu
+              </Link>
+              <Link href="/order" className="text-white hover:text-[#00A63E] transition-colors">
+                Order Online
               </Link>
               <Link href="/contact" className="text-white hover:text-[#00A63E] transition-colors">
                 Contact
@@ -63,7 +73,7 @@ export default function MenuPage() {
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 pt-24 pb-16">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pt-24 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Page Header */}
           <div className="text-center mb-16">
@@ -85,7 +95,7 @@ export default function MenuPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Halwa Puri</h3>
                     <p className="text-gray-400 text-sm">Chickpea curry with puris and halwa</p>
@@ -93,7 +103,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$18</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Mutton Paya</h3>
                     <p className="text-gray-400 text-sm">Slow‑cooked goat trotters</p>
@@ -101,7 +111,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Lamb Shank Nihari</h3>
                     <p className="text-gray-400 text-sm">With or without brain</p>
@@ -109,7 +119,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24-26</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Beef Nihari</h3>
                     <p className="text-gray-400 text-sm">With or without brain</p>
@@ -117,7 +127,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22-24</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Lahori Saag</h3>
                     <p className="text-gray-400 text-sm">Mustard-spinach dish</p>
@@ -125,7 +135,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Lahori Cholay</h3>
                     <p className="text-gray-400 text-sm">Chickpeas street‑style</p>
@@ -133,7 +143,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$17</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Murgh Cholay</h3>
                     <p className="text-gray-400 text-sm">Chicken with chickpeas</p>
@@ -141,7 +151,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Kuzi Haleem</h3>
                     <p className="text-gray-400 text-sm">Beef and lentils stew</p>
@@ -161,7 +171,7 @@ export default function MenuPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Butter Chicken</h3>
                     <p className="text-gray-400 text-sm">Creamy tomato-based chicken curry</p>
@@ -169,7 +179,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Tikka Masala</h3>
                     <p className="text-gray-400 text-sm">Marinated chicken in spiced curry</p>
@@ -177,7 +187,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Vindaloo</h3>
                     <p className="text-gray-400 text-sm">Spicy Goan-style curry</p>
@@ -185,7 +195,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Palak Paneer</h3>
                     <p className="text-gray-400 text-sm">Cottage cheese in spinach gravy</p>
@@ -193,7 +203,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Daal Makhni</h3>
                     <p className="text-gray-400 text-sm">Creamy black lentils</p>
@@ -201,7 +211,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Korma</h3>
                     <p className="text-gray-400 text-sm">Mild yogurt-based curry</p>
@@ -209,7 +219,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Jalfreizi</h3>
                     <p className="text-gray-400 text-sm">Stir-fried with vegetables</p>
@@ -217,7 +227,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Mango Chicken</h3>
                     <p className="text-gray-400 text-sm">Sweet and tangy curry</p>
@@ -237,7 +247,7 @@ export default function MenuPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Lamb Karahi</h3>
                     <p className="text-gray-400 text-sm">Traditional wok-cooked lamb</p>
@@ -245,7 +255,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24-26</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Karahi</h3>
                     <p className="text-gray-400 text-sm">Traditional wok-cooked chicken</p>
@@ -253,7 +263,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24-26</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Fish Karahi</h3>
                     <p className="text-gray-400 text-sm">Traditional wok-cooked fish</p>
@@ -261,7 +271,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24-26</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Goat Karahi</h3>
                     <p className="text-gray-400 text-sm">Traditional wok-cooked goat</p>
@@ -269,7 +279,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$26-28</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Handi</h3>
                     <p className="text-gray-400 text-sm">Clay pot chicken curry</p>
@@ -277,7 +287,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Lamb Handi</h3>
                     <p className="text-gray-400 text-sm">Clay pot lamb curry</p>
@@ -297,7 +307,7 @@ export default function MenuPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Biryani</h3>
                     <p className="text-gray-400 text-sm">Aromatic basmati rice with tender chicken</p>
@@ -305,7 +315,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$18</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Lamb Biryani</h3>
                     <p className="text-gray-400 text-sm">Aromatic basmati rice with tender lamb</p>
@@ -313,7 +323,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Goat Biryani</h3>
                     <p className="text-gray-400 text-sm">Aromatic basmati rice with tender goat</p>
@@ -321,7 +331,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Vegetable Biryani</h3>
                     <p className="text-gray-400 text-sm">Aromatic basmati rice with mixed vegetables</p>
@@ -329,7 +339,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$16</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Plain Rice</h3>
                     <p className="text-gray-400 text-sm">Steamed basmati rice</p>
@@ -337,7 +347,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$6</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Pilau Rice</h3>
                     <p className="text-gray-400 text-sm">Spiced basmati rice</p>
@@ -357,7 +367,7 @@ export default function MenuPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Fish Curry</h3>
                     <p className="text-gray-400 text-sm">Traditional spiced fish curry</p>
@@ -365,7 +375,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$24</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Prawn Masala</h3>
                     <p className="text-gray-400 text-sm">Spiced prawns in rich gravy</p>
@@ -373,7 +383,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$26</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Fish Tikka</h3>
                     <p className="text-gray-400 text-sm">Grilled marinated fish</p>
@@ -381,7 +391,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Prawn Biryani</h3>
                     <p className="text-gray-400 text-sm">Aromatic rice with spiced prawns</p>
@@ -401,7 +411,7 @@ export default function MenuPage() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Manchurian</h3>
                     <p className="text-gray-400 text-sm">Sweet and sour chicken balls</p>
@@ -409,7 +419,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$22</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Chow Mein</h3>
                     <p className="text-gray-400 text-sm">Stir-fried noodles with chicken</p>
@@ -417,7 +427,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$20</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Chicken Fried Rice</h3>
                     <p className="text-gray-400 text-sm">Wok-fried rice with chicken and vegetables</p>
@@ -425,7 +435,7 @@ export default function MenuPage() {
                   <span className="text-[#00A63E] font-bold text-lg">$18</span>
                 </div>
 
-                <div className="flex justify-between items-start border-b border-gray-700 pb-4">
+                <div className="menu-row flex justify-between items-start border-b border-gray-700 pb-4">
                   <div>
                     <h3 className="text-white font-semibold text-lg">Sweet & Sour Chicken</h3>
                     <p className="text-gray-400 text-sm">Crispy chicken in tangy sauce</p>
@@ -516,7 +526,7 @@ export default function MenuPage() {
             {/* Bottom Navigation */}
             <div className="border-t border-gray-800 mt-8 pt-8">
               <div className="flex flex-col md:flex-row justify-between items-center">
-                <div className="flex space-x-6 mb-4 md:mb-0">
+                <div className="flex flex-wrap justify-center md:justify-start items-center gap-x-6 gap-y-3 mb-4 md:mb-0">
                   <Link href="/" className="text-gray-300 hover:text-[#00A63E] transition-colors">
                     Home
                   </Link>
