@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MapPin, Phone, Clock } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
+import { RESTAURANT } from "@/lib/restaurant"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -54,8 +55,8 @@ export default function AboutPage() {
               </nav>
 
               <div className="flex items-center gap-4">
-                <Button className="hidden md:block bg-[#00A63E] hover:bg-[#008A35] text-white px-6 py-2 rounded-lg font-medium transition-all duration-200">
-                  Order Now
+                <Button asChild className="hidden md:block bg-[#00A63E] hover:bg-[#008A35] text-white px-6 py-2 rounded-lg font-medium transition-all duration-200">
+                  <a href={RESTAURANT.phoneHref}>Order Now</a>
                 </Button>
                 <MobileNav />
               </div>
@@ -225,7 +226,7 @@ export default function AboutPage() {
                     </div>
                     <div className="flex items-center">
                       <Phone className="w-5 h-5 mr-2 text-[#00A63E]" />
-                      <span>+61 412 655 561</span>
+                      <a href={RESTAURANT.phoneHref} className="hover:text-[#00A63E] transition-colors">{RESTAURANT.phone}</a>
                     </div>
                   </div>
                 </div>
@@ -248,16 +249,13 @@ export default function AboutPage() {
                 <div>
                   <h3 className="text-2xl font-bold text-[#00A63E] mb-4">Quick Links</h3>
                   <div className="space-y-3">
-                    <Button
-                      variant="outline"
-                      className="w-full border-[#00A63E] text-[#00A63E] hover:bg-[#00A63E] hover:text-white bg-transparent"
-                    >
-                      Get Directions
-                    </Button>
-                    <div className="flex items-center justify-center text-[#00A63E] font-semibold">
-                      <Phone className="w-4 h-4 mr-2" />
-                      +61 412 655 561
-                    </div>
+                    <Button asChild variant="outline" className="w-full border-[#00A63E] text-[#00A63E] hover:bg-[#00A63E] hover:text-white bg-transparent">
+                    <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer">Get Directions</a>
+                  </Button>
+                    <a href={RESTAURANT.phoneHref} className="flex items-center justify-center text-[#00A63E] font-semibold hover:text-[#008A35] transition-colors">
+                    <Phone className="w-4 h-4 mr-2" />
+                    {RESTAURANT.phone}
+                  </a>
                     <p className="text-center text-gray-400 text-sm">969-971 Canterbury Road Lakemba 2195</p>
                   </div>
                 </div>
@@ -279,9 +277,9 @@ export default function AboutPage() {
                     <Link href="/contact" className="text-gray-300 hover:text-[#00A63E] transition-colors">
                       Contact
                     </Link>
-                    <Button className="bg-[#00A63E] hover:bg-[#008A35]">Order Now</Button>
+                    <Button asChild className="bg-[#00A63E] hover:bg-[#008A35]"><a href={RESTAURANT.phoneHref}>Order Now</a></Button>
                   </div>
-                  <p className="text-gray-400 text-sm">© 2024 Shahi Dera Restaurant. All rights reserved.</p>
+                  <p className="text-gray-400 text-sm">© {new Date().getFullYear()} Shahi Dera Restaurant. All rights reserved.</p>
                 </div>
               </div>
             </div>

@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MapPin, Phone, Clock } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
+import { RESTAURANT } from "@/lib/restaurant"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -49,12 +50,12 @@ export default function MenuPage() {
             </nav>
 
             <div className="flex items-center gap-4">
-              <Link
+              <a
                 href="#order"
                 className="hidden md:block bg-[#00A63E] text-white px-6 py-2 rounded-lg hover:bg-[#008a35] transition-all duration-200"
               >
                 Order Now
-              </Link>
+              </a>
               <MobileNav />
             </div>
           </div>
@@ -436,21 +437,22 @@ export default function MenuPage() {
           </section>
 
           {/* Ready to Order Section */}
-          <section className="mb-12">
+          <section id="order" className="mb-12 scroll-mt-28">
             <div className="bg-black/70 backdrop-blur-sm border border-[#00A63E] rounded-lg p-8 text-center">
               <h2 className="text-3xl font-bold text-[#00A63E] mb-4">Ready to Order?</h2>
               <p className="text-gray-300 text-lg mb-8">
                 Call us or visit our restaurant to experience the authentic taste of Pakistan
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button className="bg-[#00A63E] hover:bg-[#008A35] px-8 py-3 text-lg">
-                  Call to Order: +61 412 655 561
+                <Button asChild className="bg-[#00A63E] hover:bg-[#008A35] px-8 py-3 text-lg">
+                  <a href={RESTAURANT.phoneHref}>Call to Order: {RESTAURANT.phone}</a>
                 </Button>
                 <Button
+                  asChild
                   variant="outline"
                   className="border-[#00A63E] text-[#00A63E] hover:bg-[#00A63E] hover:text-white bg-transparent px-8 py-3 text-lg"
                 >
-                  Book a Table
+                  <Link href="/contact">Book a Table</Link>
                 </Button>
               </div>
             </div>
@@ -476,7 +478,7 @@ export default function MenuPage() {
                   </div>
                   <div className="flex items-center">
                     <Phone className="w-5 h-5 mr-2 text-[#00A63E]" />
-                    <span>+61 412 655 561</span>
+                    <a href={RESTAURANT.phoneHref} className="hover:text-[#00A63E] transition-colors">{RESTAURANT.phone}</a>
                   </div>
                 </div>
               </div>
@@ -499,16 +501,13 @@ export default function MenuPage() {
               <div>
                 <h3 className="text-2xl font-bold text-[#00A63E] mb-4">Quick Links</h3>
                 <div className="space-y-3">
-                  <Button
-                    variant="outline"
-                    className="w-full border-[#00A63E] text-[#00A63E] hover:bg-[#00A63E] hover:text-white bg-transparent"
-                  >
-                    Get Directions
+                  <Button asChild variant="outline" className="w-full border-[#00A63E] text-[#00A63E] hover:bg-[#00A63E] hover:text-white bg-transparent">
+                    <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer">Get Directions</a>
                   </Button>
-                  <div className="flex items-center justify-center text-[#00A63E] font-semibold">
+                  <a href={RESTAURANT.phoneHref} className="flex items-center justify-center text-[#00A63E] font-semibold hover:text-[#008A35] transition-colors">
                     <Phone className="w-4 h-4 mr-2" />
-                    +61 412 655 561
-                  </div>
+                    {RESTAURANT.phone}
+                  </a>
                   <p className="text-center text-gray-400 text-sm">969-971 Canterbury Road Lakemba 2195</p>
                 </div>
               </div>
@@ -530,9 +529,9 @@ export default function MenuPage() {
                   <Link href="/contact" className="text-gray-300 hover:text-[#00A63E] transition-colors">
                     Contact
                   </Link>
-                  <Button className="bg-[#00A63E] hover:bg-[#008A35]">Order Now</Button>
+                  <Button asChild className="bg-[#00A63E] hover:bg-[#008A35]"><a href={RESTAURANT.phoneHref}>Order Now</a></Button>
                 </div>
-                <p className="text-gray-400 text-sm">© 2024 Shahi Dera Restaurant. All rights reserved.</p>
+                <p className="text-gray-400 text-sm">© {new Date().getFullYear()} Shahi Dera Restaurant. All rights reserved.</p>
               </div>
             </div>
           </div>

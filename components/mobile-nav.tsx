@@ -91,11 +91,12 @@ export function MobileNav() {
             
             {/* Order Now Button */}
             <div className="mt-8 px-4">
-              <Button 
+              <Button
+                asChild
                 className="w-full bg-gradient-to-r from-[#00A63E] to-[#008A35] hover:from-[#008A35] hover:to-[#00A63E] text-white text-lg py-4 rounded-lg font-semibold transition-all duration-200 shadow-lg hover:shadow-[#00A63E]/25"
                 onClick={() => setIsOpen(false)}
               >
-                Order Now
+                <a href="tel:+61412655561">Order Now</a>
               </Button>
             </div>
           </div>

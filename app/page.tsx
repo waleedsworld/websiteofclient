@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { MapPin, Phone, Clock, Star } from "lucide-react"
 import Image from "next/image"
 import { MobileNav } from "@/components/mobile-nav"
+import { RESTAURANT } from "@/lib/restaurant"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -51,8 +52,8 @@ export default function Home() {
             </nav>
             
             <div className="flex items-center space-x-4">
-              <Button className="hidden md:block bg-[#00A63E] hover:bg-[#008A35] px-6 py-2 rounded-lg transition-all duration-200">
-                Order Now
+              <Button asChild className="hidden md:block bg-[#00A63E] hover:bg-[#008A35] px-6 py-2 rounded-lg transition-all duration-200">
+                <a href={RESTAURANT.phoneHref}>Order Now</a>
               </Button>
               <MobileNav />
             </div>
@@ -90,10 +91,11 @@ export default function Home() {
                 <Button className="bg-[#00A63E] hover:bg-[#008A35] px-8 py-3 text-lg">View Menu</Button>
               </Link>
               <Button
+                asChild
                 variant="outline"
                 className="border-white text-white hover:bg-white hover:text-black px-8 py-3 text-lg bg-transparent"
               >
-                Book Table
+                <Link href="/contact">Book Table</Link>
               </Button>
             </div>
           </div>
@@ -125,7 +127,9 @@ export default function Home() {
               <CardContent className="p-6">
                 <h3 className="text-2xl font-bold text-white mb-3">Chicken Biryani</h3>
                 <p className="text-gray-300 mb-6">Aromatic basmati rice with tender chicken and traditional spices</p>
-                <Button className="w-full bg-[#00A63E] hover:bg-[#008A35]">Order Now</Button>
+                <Button asChild className="w-full bg-[#00A63E] hover:bg-[#008A35]">
+                  <a href={RESTAURANT.phoneHref}>Order Now</a>
+                </Button>
               </CardContent>
             </Card>
 
@@ -145,7 +149,9 @@ export default function Home() {
               <CardContent className="p-6">
                 <h3 className="text-2xl font-bold text-white mb-3">Lamb Karahi</h3>
                 <p className="text-gray-300 mb-6">Slow-cooked lamb in traditional karahi with fresh herbs</p>
-                <Button className="w-full bg-[#00A63E] hover:bg-[#008A35]">Order Now</Button>
+                <Button asChild className="w-full bg-[#00A63E] hover:bg-[#008A35]">
+                  <a href={RESTAURANT.phoneHref}>Order Now</a>
+                </Button>
               </CardContent>
             </Card>
 
@@ -165,7 +171,9 @@ export default function Home() {
               <CardContent className="p-6">
                 <h3 className="text-2xl font-bold text-white mb-3">Beef Nihari</h3>
                 <p className="text-gray-300 mb-6">Traditional slow-cooked beef stew with authentic spices</p>
-                <Button className="w-full bg-[#00A63E] hover:bg-[#008A35]">Order Now</Button>
+                <Button asChild className="w-full bg-[#00A63E] hover:bg-[#008A35]">
+                  <a href={RESTAURANT.phoneHref}>Order Now</a>
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -190,7 +198,9 @@ export default function Home() {
                   </div>
                   <div className="flex items-center">
                     <Phone className="w-5 h-5 mr-2 text-[#00A63E]" />
-                    <span>+61 412 655 561</span>
+                    <a href={RESTAURANT.phoneHref} className="hover:text-[#00A63E] transition-colors">
+                      {RESTAURANT.phone}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -214,15 +224,21 @@ export default function Home() {
                 <h3 className="text-2xl font-bold text-[#00A63E] mb-4">Quick Links</h3>
                 <div className="space-y-3">
                   <Button
+                    asChild
                     variant="outline"
                     className="w-full border-[#00A63E] text-[#00A63E] hover:bg-[#00A63E] hover:text-white bg-transparent"
                   >
-                    Get Directions
+                    <a href={RESTAURANT.mapsUrl} target="_blank" rel="noopener noreferrer">
+                      Get Directions
+                    </a>
                   </Button>
-                  <div className="flex items-center justify-center text-[#00A63E] font-semibold">
+                  <a
+                    href={RESTAURANT.phoneHref}
+                    className="flex items-center justify-center text-[#00A63E] font-semibold hover:text-[#008A35] transition-colors"
+                  >
                     <Phone className="w-4 h-4 mr-2" />
-                    +61 412 655 561
-                  </div>
+                    {RESTAURANT.phone}
+                  </a>
                   <p className="text-center text-gray-400 text-sm">969-971 Canterbury Road Lakemba 2195</p>
                 </div>
               </div>
@@ -244,9 +260,13 @@ export default function Home() {
                   <Link href="/contact" className="text-gray-300 hover:text-[#00A63E] transition-colors">
                     Contact
                   </Link>
-                  <Button className="bg-[#00A63E] hover:bg-[#008A35]">Order Now</Button>
+                  <Button asChild className="bg-[#00A63E] hover:bg-[#008A35]">
+                    <a href={RESTAURANT.phoneHref}>Order Now</a>
+                  </Button>
                 </div>
-                <p className="text-gray-400 text-sm">© 2024 Shahi Dera Restaurant. All rights reserved.</p>
+                <p className="text-gray-400 text-sm">
+                  © {new Date().getFullYear()} Shahi Dera Restaurant. All rights reserved.
+                </p>
               </div>
             </div>
           </div>
